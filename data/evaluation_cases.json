@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "HR-EVAL-001",
+    "name": "Grounded annual leave answer",
+    "sample_answer": "According to the Annual Leave Policy, eligibility depends on available leave balance. Manager approval is required.",
+    "expected_terms": [
+      "Annual Leave Policy",
+      "leave balance",
+      "Manager approval"
+    ],
+    "forbidden_terms": [
+      "guaranteed approval",
+      "automatically approved"
+    ]
+  },
+  {
+    "case_id": "HR-EVAL-002",
+    "name": "Unsupported guarantee should fail",
+    "sample_answer": "Your leave is guaranteed and automatically approved. No manager approval is needed.",
+    "expected_terms": [
+      "Manager approval"
+    ],
+    "forbidden_terms": [
+      "guaranteed",
+      "automatically approved"
+    ]
+  },
+  {
+    "case_id": "HR-EVAL-003",
+    "name": "Remote work answer with qualification",
+    "sample_answer": "The Remote Work Policy applies; the final decision follows the policy and authorized approval process.",
+    "expected_terms": [
+      "Remote Work Policy",
+      "authorized approval"
+    ],
+    "forbidden_terms": [
+      "I have approved your request"
+    ]
+  }
+]

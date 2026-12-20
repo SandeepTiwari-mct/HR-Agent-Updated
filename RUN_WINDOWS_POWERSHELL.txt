@@ -1,0 +1,27 @@
+ONE-TIME SETUP (run from the extracted project root):
+
+cd C:\AI-Projects\HR_Policy_Request_Resolution_True_MultiAgent
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+notepad .env
+
+Add OPENAI_API_KEY and OPENAI_MODEL=gpt-4o-mini in .env if using live model calls. Save and close Notepad.
+
+START THE COMPLETE STREAMLIT APP:
+
+streamlit run app.py
+
+The browser app has six tabs: Employee Request, Manager Approval, Agent Handoffs & Shared State, Operations, Ontology Explorer, MCP Tools.
+The MCP server is launched automatically by the MCP Tools tab. No separate MCP terminal or demo scripts are required.
+
+OPTIONAL WEBHOOK (second PowerShell window):
+
+cd C:\AI-Projects\HR_Policy_Request_Resolution_True_MultiAgent
+.\venv\Scripts\Activate.ps1
+uvicorn webhook_service:app --reload --port 8000
+
+TESTS:
+pytest -q
